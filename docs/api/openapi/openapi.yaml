@@ -2,7 +2,7 @@ openapi: 3.0.3
 
 info:
   title: API Sistema de Reservas
-  description: API para gestionar reservas de localizaciones como salas, estudios y talleres.
+  description: API para gestionar reservas de recursos como salas, estudios y talleres.
   version: 1.0.0
 
 servers:
@@ -109,7 +109,7 @@ paths:
   /reservas:
     get:
       summary: Listar reservas del usuario
-      description: Devuelve todas las reservas del usuario.
+      description: Devuelve todas las reservas del usuario autenticado.
       responses:
         "200":
           description: Lista de reservas obtenida correctamente
@@ -128,7 +128,7 @@ paths:
 
     post:
       summary: Crear una reserva
-      description: Crea una nueva reserva para el usuario.
+      description: Crea una nueva reserva para el usuario autenticado. El tramo horario debe coincidir con un horario disponible del recurso en HORARIO a través de DISPONIBLEEN.
       requestBody:
         required: true
         content:
@@ -182,7 +182,7 @@ paths:
 
     patch:
       summary: Editar una reserva
-      description: Modifica parcialmente una reserva existente.
+      description: Modifica parcialmente una reserva existente. Si se cambia el tramo horario debe coincidir con un horario disponible del recurso.
       parameters:
         - name: id_recurso
           in: path
