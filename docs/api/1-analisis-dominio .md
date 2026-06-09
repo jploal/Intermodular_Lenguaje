@@ -6,8 +6,7 @@ La tabla principal es **RESERVA**. Para que funcione bien, también necesitamos 
 - **RECURSO**: para saber qué se está reservando y mostrar su nombre
 - **USUARIONORMAL / USUARIO**: para saber quién hace la reserva y mostrar su nombre
 
-Las tablas HORARIO, DISPONIBLEEN y ADMINISTRADOR no las tocamos en esta fase.
-
+La tabla HORARIO también participa indirectamente, definiendo los tramos horarios disponibles para cada recurso. Antes de crear una reserva el backend debería comprobar que el tramo solicitado coincide con un horario disponible del recurso. La tabla DISPONIBLEEN relaciona recursos con horarios y también sería consultada en esa validación. ADMINISTRADOR no participa en esta fase.
 ---
 
 ## Campos de RESERVA
@@ -30,7 +29,7 @@ En las respuestas también añadimos **recurso_nombre** y **usuario_nombre** par
 ---
 
 ## Validaciones básicas
-
+- El tramo hora_inicio/hora_fin debe coincidir con un horario disponible del recurso en la tabla HORARIO a través de DISPONIBLEEN
 - fecha, hora_inicio, hora_fin e id_recurso son obligatorios
 - hora_fin tiene que ser mayor que hora_inicio
 - La fecha no puede ser en el pasado
