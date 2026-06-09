@@ -1,0 +1,249 @@
+openapi: 3.0.3
+
+info:
+  title: API Sistema de Reservas
+  description: API para gestionar reservas de localizaciones como salas, estudios y talleres.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/api
+    description: Servidor local de desarrollo
+
+components:
+  schemas:
+
+    Reserva:
+      type: object
+      properties:
+        id_recurso:
+          type: integer
+          example: 1
+        id_reserva_local:
+          type: integer
+          example: 3
+        id_usuario:
+          type: integer
+          example: 2
+        usuario_nombre:
+          type: string
+          example: Marcos Ruiz
+        recurso_nombre:
+          type: string
+          example: Estudio de Podcast
+        fecha:
+          type: string
+          format: date
+          example: "2026-04-10"
+        hora_inicio:
+          type: string
+          example: "10:00:00"
+        hora_fin:
+          type: string
+          example: "11:30:00"
+        coste:
+          type: number
+          format: float
+          example: 45.00
+        numero_plazas:
+          type: integer
+          example: 2
+        motivo:
+          type: string
+          example: Grabación de podcast
+        observaciones:
+          type: string
+          example: Necesitamos micrófono extra
+
+    ReservaInput:
+      type: object
+      required:
+        - id_recurso
+        - fecha
+        - hora_inicio
+        - hora_fin
+      properties:
+        id_recurso:
+          type: integer
+          example: 1
+        fecha:
+          type: string
+          format: date
+          example: "2026-04-10"
+        hora_inicio:
+          type: string
+          example: "10:00:00"
+        hora_fin:
+          type: string
+          example: "11:30:00"
+        numero_plazas:
+          type: integer
+          minimum: 1
+          example: 2
+        motivo:
+          type: string
+          example: Grabación de podcast
+        observaciones:
+          type: string
+          example: Necesitamos micrófono extra
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Datos de entrada inválidos
+        detalles:
+          type: array
+          items:
+            type: object
+            properties:
+              campo:
+                type: string
+                example: hora_fin
+              mensaje:
+                type: string
+                example: hora_fin debe ser mayor que hora_inicio
+
+paths:
+
+  /reservas:
+    get:
+      summary: Listar reservas del usuario
+      description: Devuelve todas las reservas del usuario.
+      responses:
+        "200":
+          description: Lista de reservas obtenida correctamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Reserva'
+        "400":
+          description: Error en la petición
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      summary: Crear una reserva
+      description: Crea una nueva reserva para el usuario.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaInput'
+      responses:
+        "201":
+          description: Reserva creada correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+        "400":
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /reservas/{id_recurso}/{id}:
+    get:
+      summary: Ver una reserva
+      description: Devuelve los datos de una reserva concreta.
+      parameters:
+        - name: id_recurso
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 1
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 3
+      responses:
+        "200":
+          description: Reserva encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+        "404":
+          description: Reserva no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    patch:
+      summary: Editar una reserva
+      description: Modifica parcialmente una reserva existente.
+      parameters:
+        - name: id_recurso
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 1
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 3
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaInput'
+      responses:
+        "200":
+          description: Reserva actualizada correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+        "400":
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Reserva no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      summary: Borrar una reserva
+      description: Elimina una reserva existente.
+      parameters:
+        - name: id_recurso
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 1
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 3
+      responses:
+        "200":
+          description: Reserva eliminada correctamente
+        "404":
+          description: Reserva no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'

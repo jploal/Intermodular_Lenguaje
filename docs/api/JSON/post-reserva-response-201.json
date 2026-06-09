@@ -1,0 +1,14 @@
+{
+  "id_recurso": 1,
+  "id_reserva_local": 3,
+  "id_usuario": 2,
+  "usuario_nombre": "Marcos Ruiz",
+  "recurso_nombre": "Estudio de Podcast",
+  "fecha": "2026-04-10",
+  "hora_inicio": "10:00:00",
+  "hora_fin": "11:30:00",
+  "coste": 45.00,
+  "numero_plazas": 2,
+  "motivo": "Grabación de podcast",
+  "observaciones": "Necesitamos micrófono extra"
+}

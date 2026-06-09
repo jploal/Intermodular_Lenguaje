@@ -1,0 +1,13 @@
+{
+  "error": "Datos de entrada inválidos",
+  "detalles": [
+    {
+      "campo": "hora_fin",
+      "mensaje": "hora_fin debe ser mayor que hora_inicio"
+    },
+    {
+      "campo": "fecha",
+      "mensaje": "La fecha no puede ser en el pasado"
+    }
+  ]
+}
