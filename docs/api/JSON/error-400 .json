@@ -8,6 +8,10 @@
     {
       "campo": "fecha",
       "mensaje": "La fecha no puede ser en el pasado"
+    },
+    {
+      "campo": "hora_inicio",
+      "mensaje": "El tramo horario no coincide con ningún horario disponible para este recurso"
     }
   ]
 }
